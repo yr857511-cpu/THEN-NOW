@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그때와 지금</title>
+<meta name="claude:search" content="지금 미국 주식시장과 닮았던 과거 시기들이 1년 뒤 어떻게 됐는지 보여주는 초보자용 투자 참고 사이트. 결과의 범위, 예측이 맞았는지 채점한 결과, 한 번에 살 때와 나눠 살 때를 비교하는 계산기, 과거 큰 하락과 회복 기간, 다음 물가 발표와 금리 결정 일정을 신문 경제면 같은 지면으로 보여준다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#141414,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#141414,#ececec);--hair:light-dark(#e2e2e2,#2a2b2e);--up:light-dark(#1d7a46,#5ccf8c);--dn:light-dark(#c2261b,#ff6b5e);--mid:light-dark(#9a6200,#e8b04a);--accent:light-dark(#c2261b,#ff6b5e);--muted:var(--mute);--font-display:"Noto Serif KR",serif;--display-weight:800;--s-6:28px;--t-lead:18px;--ease:cubic-bezier(.23,1,.32,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,h3,p{margin:0}button,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.serif{font-family:"Noto Serif KR",serif}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.l0{color:var(--up)}.l1{color:var(--mid)}.l2{color:var(--dn)}
+::selection{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.reveal{clip-path:inset(0 100% 0 0);transition:clip-path 700ms var(--ease)}
+.seen .reveal{clip-path:inset(0 0 0 0)!important}
+@media (max-width:760px){.wrap{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.nextup .dot{animation:none}.reveal{clip-path:none!important}}
+</style>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+</head>
+<body>
+
+<style>
+.mast{border-bottom:3px double var(--rule)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:18px;padding-bottom:14px}
+.logo{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.mast p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){.mast .long{display:none}}
+.mast p{font-size:13px;color:var(--mute)}
+</style>
+<header class="mast"><div class="wrap"><span class="logo serif">그때와 지금</span><p id="mast"></p></div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:64px;padding:56px 0 48px}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.16;letter-spacing:-.03em;font-weight:800}
+.hero .sub{margin-top:20px;font-size:18px;line-height:1.6}
+.hero .use{margin-top:24px;padding-top:16px;border-top:1px solid var(--hair);font-size:15px;color:var(--mute)}
+.ep-head{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 56px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--hair)}
+.ep .n{font-size:15px;line-height:1.35}.ep .n b{font-weight:700}.ep .n small{display:block;color:var(--mute);font-size:13px}
+.ep .ax{position:relative;height:12px}
+.ep .ax::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--rule)}
+.ep .ax i{position:absolute;top:0;bottom:0}
+.ep .v{text-align:right;font-weight:800;font-size:16px}
+.nextup{margin-top:14px;display:flex;align-items:baseline;gap:10px;font-size:14px;color:var(--mute)}
+.nextup b{color:var(--ink);font-weight:800}
+.nextup .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;align-self:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;padding-top:36px}}
+</style>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1 class="serif" id="h1"></h1>
+    <p class="sub" id="hsub"></p>
+    <p class="use">이 지면은 언제 살지 맞히는 곳이 아니에요. 떨어질 수 있는 만큼을 미리 알고 버틸 준비를 하는 곳이에요.</p>
+  </div>
+  <div>
+    <div class="ep-head"><span>지금과 닮았던 때</span><span>1년 뒤 주가</span></div>
+    <div id="eps"></div>
+    <p class="nextup" id="nextup"></p>
+  </div>
+</section>
+
+<style>
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.band div{padding:18px 20px 18px 0}
+.band div+div{padding-left:20px;border-left:1px solid var(--hair)}
+.band small{font-size:13px;color:var(--mute)}
+.band b{display:block;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:4px 0 2px}
+.band p{font-size:14px}
+.band p span{font-weight:700}
+@media (max-width:760px){.band{grid-template-columns:1fr 1fr}.band div:nth-child(3){padding-left:0;border-left:0}.band div:nth-child(n+3){border-top:1px solid var(--hair)}}
+</style>
+<section class="band" id="band" aria-label="지금 시장 상태"></section>
+
+<style>
+.row{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;padding:48px 0;border-bottom:1px solid var(--hair)}
+.row .head small{font-size:13px;color:var(--accent);font-weight:700}
+.row h2{margin-top:8px;font-size:28px;line-height:1.3;letter-spacing:-.025em;font-weight:800}
+.row .head p{margin-top:12px;color:var(--mute);font-size:15px}
+@media (max-width:900px){.row{grid-template-columns:1fr;gap:24px;padding:40px 0}}
+</style>
+
+<style>
+.rg+.rg{margin-top:28px}
+.rg .h{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.rg .h b{font-weight:700}
+.rg .tr{position:relative;height:36px;margin-top:10px;border-left:1px solid var(--hair);border-right:1px solid var(--hair)}
+.rg .tr::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
+.rg .band2{position:absolute;top:8px;bottom:8px;z-index:1}
+.rg .z{position:absolute;top:0;bottom:0;width:1px;background:var(--rule);z-index:2}
+.rg .md{position:absolute;top:2px;bottom:2px;width:3px;background:var(--ink);transform:translateX(-50%);z-index:3}
+.rg .end{position:absolute;top:12px;bottom:12px;width:1px;background:var(--mute);z-index:2}
+.rg p{margin-top:8px;font-size:14px;color:var(--mute)}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px}
+.after{margin-top:24px;font-size:14px;color:var(--mute);padding-top:14px;border-top:1px solid var(--hair)}
+</style>
+<section class="row">
+  <div class="head"><small>결과의 폭</small><h2 id="rgh"></h2><p>1년 뒤 결과를 가장 나쁜 쪽부터 좋은 쪽까지 펼쳤어요. 진한 부분에 10번 중 8번이 들어가요.</p></div>
+  <div><div id="rg"></div><div class="ticks"><span>-50%</span><span>0</span><span>+60%</span></div><p class="after" id="rgnote"></p></div>
+</section>
+
+<style>
+.tests{border-top:1px solid var(--rule)}
+.test{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.test b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.test p{font-size:16px}
+.verdict{margin-top:22px;font-size:20px;font-weight:800;line-height:1.5}
+@media (max-width:600px){.test{grid-template-columns:1fr;gap:4px}}
+</style>
+<style>
+.stmt{padding:96px 0 88px;border-bottom:1px solid var(--hair)}
+.stmt .mo-la__type{font-size:clamp(48px,8.4vw,120px);line-height:1.08;max-width:none}
+.stmt .mo-la__sub{color:var(--ink);max-width:44ch}
+@media (max-width:760px){.stmt{padding:64px 0 56px}.stmt .mo-la__type{font-size:clamp(40px,13vw,64px)}}
+</style>
+<section class="stmt" data-moment="letters-assemble" aria-label="과거는 정답이 아니에요">
+  <h2 class="mo-la__type">과거는 정답이 아니에요</h2>
+  <p class="mo-la__sub">닮은 때를 아무리 잘 찾아도, 언제 사고팔지는 맞히지 못했어요. 그때로 돌아가 채점해 봤어요.</p>
+</section>
+
+<section class="row">
+  <div class="head"><small>채점</small><h2>이 결과, 믿어도 될까?</h2><p>과거로 돌아가 이 방법을 그때 썼다면 맞았는지, 그 시점까지 알 수 있던 자료만으로 다시 계산했어요.</p></div>
+  <div>
+    <div class="tests" id="tests"></div>
+    <p class="verdict serif">그래서 이 숫자로 사고팔 때를 정하면 안 돼요. 얼마나 흔들릴 수 있는지 아는 데만 쓰세요.</p>
+  </div>
+</section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.amt{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--rule);padding-bottom:6px}
+.amt input{flex:1;border:0;background:none;font-size:34px;font-weight:800;letter-spacing:-.02em;outline:none;width:100%;padding:0}
+.amt span{font-size:18px;font-weight:700}
+.lbl{font-size:13px;color:var(--mute);margin-bottom:6px;display:block}
+.chips{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.chip,.seg button{border:1px solid var(--hair);background:none;cursor:pointer;font-weight:600;font-size:14px;height:38px;padding:0 12px;transition:transform 160ms var(--ease),background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+.chip:active,.seg button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.chip:hover,.seg button:hover{border-color:var(--rule)}}
+.seg{margin-top:28px;display:flex}
+.seg button{flex:1;height:42px}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mt{width:100%;border-collapse:collapse}
+.mt th{font-size:13px;color:var(--mute);font-weight:600;text-align:right;padding:0 0 8px;border-bottom:1px solid var(--rule)}
+.mt th:first-child,.mt td:first-child{text-align:left}
+.mt td{padding:14px 0;border-bottom:1px solid var(--hair);text-align:right;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.mt td:first-child{font-weight:600;font-size:15px;letter-spacing:0}
+.mt td small{display:block;font-size:13px;font-weight:600}
+.msay{margin-top:16px;font-size:15px}
+@media (max-width:760px){.calc{grid-template-columns:1fr;gap:28px}}
+</style>
+<section class="row">
+  <div class="head"><small>계산기</small><h2>내 돈으로 계산해 보기</h2><p>한 번에 다 살 때와 12달에 나눠 살 때, 1년 뒤 얼마가 됐을까요?</p></div>
+  <div class="calc">
+    <div>
+      <label class="lbl" for="amt">투자금</label>
+      <div class="amt"><input id="amt" inputmode="numeric" autocomplete="off"><span>원</span></div>
+      <div class="chips" id="chips"></div>
+      <div class="seg" role="group" aria-label="비교할 시기">
+        <button id="sNear" aria-pressed="true">지금과 닮은 때</button>
+        <button id="sBase" aria-pressed="false">1990년 이후 전부</button>
+      </div>
+    </div>
+    <div>
+      <table class="mt num"><thead><tr><th></th><th>한 번에</th><th>12달 나눠</th></tr></thead><tbody id="mt"></tbody></table>
+      <p class="msay" id="msay"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.dt{width:100%;border-collapse:collapse;font-size:15px}
+.dt th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--rule)}
+.dt td{padding:12px 12px 12px 0;border-bottom:1px solid var(--hair);vertical-align:middle}
+.dt .bar{width:45%}
+.dt .bar div{display:flex;align-items:center;gap:10px}
+.dt .bar i{display:block;height:10px;background:var(--dn)}
+.dt .bar b{font-weight:800;color:var(--dn)}
+.dt td:last-child,.dt th:last-child{text-align:right;padding-right:0}
+.dnote{margin-top:18px;font-size:15px}
+@media (max-width:600px){.dt .fall{display:none}.dt .bar{width:40%}}
+</style>
+<section class="row">
+  <div class="head"><small>하락과 회복</small><h2 id="dnh"></h2><p>1987년 이후 미국 주식이 15% 넘게 빠졌던 다섯 번이에요. 회복은 전 고점으로 돌아온 때를 기준으로 했어요.</p></div>
+  <div>
+    <table class="dt num"><thead><tr><th>시작</th><th>가장 많이 빠졌을 때</th><th class="fall">바닥까지</th><th>회복까지</th></tr></thead><tbody id="dns"></tbody></table>
+    <p class="dnote">떨어진 뒤 다시 오르긴 했지만 몇 년씩 걸린 적도 있어요. 그동안 꺼내 쓸 일이 없는 돈이어야 기다릴 수 있어요.</p>
+  </div>
+</section>
+
+<style>
+.cal{border-top:1px solid var(--rule)}
+.cal div{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--hair)}
+.cal .d{font-weight:800;font-size:18px}
+.cal .t b{font-weight:700}
+.cal .w{color:var(--mute);font-size:14px;text-align:right}
+.cal .wm{display:none}
+@media (max-width:600px){.cal div{grid-template-columns:56px minmax(0,1fr)}.cal .w{display:none}.cal .wm{display:inline}.cal .t{font-size:15px;white-space:nowrap}}
+</style>
+<section class="row">
+  <div class="head"><small>일정</small><h2>다음에 볼 날</h2><p>한국 시간이에요. 이날 전후로 시장이 크게 흔들리기 쉬워요.</p></div>
+  <div><div class="cal" id="cal"></div>
+  <p class="after">물가 발표는 물건값이 얼마나 올랐는지 알려줘요. 금리 결정은 미국 중앙은행이 이자를 올릴지 내릴지 정하는 날이에요.</p></div>
+</section>
+
+<style>
+footer{padding:28px 0 56px;font-size:13px;color:var(--mute);display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px}
+footer p+p,details{margin-top:8px}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+@media (max-width:900px){footer{grid-template-columns:1fr;gap:8px}}
+</style>
+<footer>
+  <p>투자 권유가 아니에요. 과거 자료를 정리한 참고용이고, 결정은 각자 해야 해요.</p>
+  <div>
+    <p id="src"></p>
+    <details><summary>어떻게 계산했나요?</summary>
+      <p>미국 대표 회사 500곳(S&amp;P 500)의 한 달 평균값을 써요. 1990년 이후 모든 달을 주식 하락 폭, 물가 상승률, 물가 방향, 10년 국채 금리, 공포 지수(VIX) 5가지로 지금과 비교해 가장 가까운 40개 달을 골랐고, 붙어 있는 달끼리는 한 사건으로 묶었어요. 채점은 2000년부터 매달, 그 시점에 알 수 있던 자료만 써서 다시 계산했어요.</p>
+    </details>
+  </div>
+</footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+{
+const D = window.MACRO, $ = s => document.querySelector(s), N = D.now
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const ym = m => `${+m.slice(0,4)}년 ${+m.slice(5)}월`
+const sg = v => (v > 0 ? '+' : '') + Math.round(v) + '%'
+const dur = n => { const y = Math.floor(n/12), m = n%12; return (y ? `${y}년` : '') + (y && m ? ' ' : '') + (m ? `${m}개월` : '') }
+const ten = p => Math.round(p/10)
+
+$('#mast').innerHTML = `${ym(N.m)} 기준<span class="long"> · 미국 주식 · 매달 20일 업데이트</span>`
+
+const eps = D.episodes, up = eps.filter(e => e.f12 > 0).length, bad = eps.filter(e => e.f12 <= 0)
+const name = e => e.name || (e.from.slice(0,4) === e.to.slice(0,4) ? `${+e.from.slice(0,4)}년` : `${+e.from.slice(0,4)}~${+e.to.slice(0,4)}년`)
+const when = e => e.from === e.to ? ym(e.from) : `${ym(e.from)} ~ ${ym(e.to)}`
+$('#h1').textContent = `지금과 닮았던 ${eps.length}번, 1년 뒤 ${up}번은 올랐어요`
+$('#hsub').innerHTML = bad.length ? `하지만 ${bad.map(e => `<b class="dn">${esc(name(e))} ${sg(e.f12)}</b>`).join(', ')}처럼 크게 떨어진 때도 있었어요.` : '모두 올랐지만, 앞으로도 그렇다는 뜻은 아니에요.'
+const mx = Math.max(30, ...eps.map(e => Math.abs(e.f12)))
+const delay = [0,40,70,110,140,190,220,250,270]
+$('#eps').innerHTML = eps.map((e, i) => {
+  const w = Math.abs(e.f12)/mx*50, pos = e.f12 > 0
+  return `<div class="ep"><p class="n">${e.name ? `<b>${esc(e.name)}</b><small>${when(e)}</small>` : `<b>${when(e)}</b>`}</p>
+  <div class="ax"><i class="reveal" style="${pos ? 'left:50%' : 'right:50%;clip-path:inset(0 0 0 100%)'};width:${w}%;background:var(--${pos ? 'up' : 'dn'});transition-delay:${delay[i] ?? 280}ms"></i></div>
+  <p class="v num ${pos ? 'up' : 'dn'}">${sg(e.f12)}</p></div>`
+}).join('')
+
+const L = {
+  dd: v => v >= -5 ? [0,'괜찮음'] : v >= -15 ? [1,'조금 아픔'] : [2,'많이 아픔'],
+  cpi: v => v <= 2.5 ? [0,'안정'] : v <= 4 ? [1,'조금 빠름'] : [2,'너무 빠름'],
+  rate: v => v <= 3.5 ? [0,'낮음'] : v <= 5 ? [1,'보통'] : [2,'높음'],
+  vix: v => v < 20 ? [0,'평온'] : v < 30 ? [1,'조금 불안'] : [2,'공포']
+}
+const dir = v => v > 0.2 ? '빨라지는 중' : v < -0.2 ? '느려지는 중' : '제자리'
+const w = (k, v) => { const [l, t] = L[k](v); return `<span class="l${l}">${t}</span>` }
+$('#band').innerHTML = [
+  ['주식', Math.round(N.dd) + '%', `최고점 대비 · ${w('dd', N.dd)}`],
+  ['물가', N.cpi.toFixed(1) + '%', `1년 새 오름 · ${w('cpi', N.cpi)} · ${dir(N.cpiTrend)}`],
+  ['이자', N.rate.toFixed(2) + '%', `10년 국채 · ${w('rate', N.rate)}`],
+  ['불안', Math.round(N.vix), `공포 지수 · ${w('vix', N.vix)}`]
+].map(([k, v, t]) => `<div><small>${k}</small><b class="num">${v}</b><p>${t}</p></div>`).join('')
+
+const B = D.base, R = D.near, X = v => (Math.min(60, Math.max(-50, v)) + 50)/110*100
+const rg = (t, s, col) => `<div class="rg"><div class="h"><b>${t}</b><span class="num">가운데 ${sg(s.med)}</span></div>
+  <div class="tr"><i class="band2 reveal" style="left:${X(s.p10)}%;width:${X(s.p90)-X(s.p10)}%;background:${col}"></i><i class="z" style="left:${X(0)}%"></i><i class="end" style="left:${X(s.worst)}%"></i><i class="end" style="left:${X(s.best)}%"></i><i class="md" style="left:${X(s.med)}%"></i></div>
+  <p>10번 중 1번은 <span class="dn">${sg(s.p10)}</span>보다 나빴고, 1번은 <span class="up">${sg(s.p90)}</span>보다 좋았어요. 가장 나빴던 건 ${sg(s.worst)}.</p></div>`
+$('#rgh').textContent = '닮은 때엔 결과가 훨씬 넓게 퍼졌어요'
+$('#rg').innerHTML = rg('1990년 이후 전부', B, 'color-mix(in srgb,var(--ink) 16%,transparent)') + rg('지금과 닮은 40개 달', R, 'color-mix(in srgb,var(--accent) 30%,transparent)')
+const top = eps.reduce((a, e) => e.n > a.n ? e : a)
+$('#rgnote').textContent = `1년 뒤 10% 넘게 떨어진 경우는 평소 10번 중 ${ten(B.loss10)}번, 닮은 때는 10번 중 ${ten(R.loss10)}번이었어요. 다만 닮은 달 40개 중 ${top.n}개가 ${name(top)} 한 번에 몰려 있어서 실제보다 나빠 보일 수 있어요.`
+
+const T = D.test
+$('#tests').innerHTML = [
+  [`${T.lowN}번 중 ${Math.round(T.lowN*T.lowUp/100)}번`, `"오를 확률이 반도 안 된다"는 결과가 ${T.lowN}번 나왔는데, 1년 뒤 실제로 오른 횟수예요. 나쁘다고 했을 때 오히려 올랐어요.`],
+  [`${T.earnUp}% 대 ${T.earnDownUp}%`, `기업 이익이 늘던 때와 줄던 때, 1년 뒤 주가가 오른 비율이에요. 차이가 거의 없었어요.`],
+  [`${R.upMin}~${R.upMax}%`, `비교하는 달의 수나 기준만 바꿔도 "오를 확률"이 이만큼 흔들렸어요.`]
+].map(([b, p]) => `<div class="test"><b class="num">${b}</b><p>${p}</p></div>`).join('')
+
+const amt = $('#amt')
+let key = 'near'
+try { amt.value = (+localStorage.getItem('gt-amt') || 1000000).toLocaleString('ko-KR') } catch { amt.value = '1,000,000' }
+$('#chips').innerHTML = [100, 500, 1000, 3000].map(v => `<button class="chip" data-v="${v*10000}">${v >= 1000 ? v/1000 + '천' : v}만 원</button>`).join('')
+const money = v => { const m = Math.round(v/10000); if (m < 10000) return `${m.toLocaleString('ko-KR')}만 원`; const r = m%10000; return `${Math.floor(m/10000)}억${r ? ' ' + r.toLocaleString('ko-KR') + '만' : ''} 원` }
+function calc(){
+  const a = +amt.value.replace(/[^0-9]/g, '') || 0
+  try { localStorage.setItem('gt-amt', a) } catch {}
+  const M = D.money[key]
+  const cell = r => `<td class="${r < 1 ? 'dn' : 'up'}">${money(a*r)}<small>${sg((r-1)*100)}</small></td>`
+  $('#mt').innerHTML = `<tr><td>보통일 때</td>${cell(M.lumpMed)}${cell(M.dcaMed)}</tr><tr><td>가장 나빴을 때</td>${cell(M.lumpWorst)}${cell(M.dcaWorst)}</tr>`
+  $('#msay').textContent = key === 'near'
+    ? `닮은 때에는 어느 쪽이 나았는지가 거의 반반이었어요. 대신 나눠 사면 가장 나빴을 때의 손해가 ${sg((M.lumpWorst-1)*100)}에서 ${sg((M.dcaWorst-1)*100)}로 줄었어요.`
+    : `평소에는 한 번에 산 쪽이 10번 중 ${ten(100 - M.dcaBetter)}번 나았어요. 주식이 대체로 올랐으니까요. 나눠 사기는 수익을 조금 덜 받는 대신 최악을 줄이는 보험에 가까워요.`
+}
+amt.addEventListener('input', () => { const a = +amt.value.replace(/[^0-9]/g, ''); amt.value = a ? a.toLocaleString('ko-KR') : ''; calc() })
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b){ amt.value = (+b.dataset.v).toLocaleString('ko-KR'); calc() } })
+const pick = k => { key = k; $('#sNear').setAttribute('aria-pressed', k === 'near'); $('#sBase').setAttribute('aria-pressed', k === 'base'); calc() }
+$('#sNear').onclick = () => pick('near'); $('#sBase').onclick = () => pick('base')
+calc()
+
+const ds = D.downs, longest = ds.reduce((a, d) => d.back > a.back ? d : a), shortest = ds.reduce((a, d) => d.back < a.back ? d : a)
+$('#dnh').textContent = `회복까지 짧게는 ${dur(shortest.back)}, 길게는 ${dur(longest.back)}`
+$('#dns').innerHTML = ds.map((d, i) => `<tr><td>${ym(d.peak)}</td><td class="bar"><div><i class="reveal" style="width:${Math.abs(d.low)/55*100}%;transition-delay:${delay[i] ?? 280}ms"></i><b>${d.low}%</b></div></td><td class="fall">${dur(d.fall)}</td><td>${dur(d.back)}</td></tr>`).join('')
+
+const now = Date.now()
+const fd = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' })
+const ft = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: 'numeric', minute: '2-digit' })
+const next = D.schedule.filter(e => new Date(e.t).getTime() > now).slice(0, 4)
+$('#cal').innerHTML = next.length ? next.map(e => {
+  const t = new Date(e.t), dd = Math.ceil((t - now)/864e5)
+  return `<div><span class="d num">${dd <= 0 ? '오늘' : 'D-' + dd}</span><span class="t"><b>${esc(e.name)}</b> · ${fd.format(t)}<span class="wm"> ${ft.format(t)}</span></span><span class="w num">${ft.format(t)}</span></div>`
+}).join('') : '<div><span></span><span class="t">등록된 일정이 끝났어요. scripts/schedule.json에 새 일정을 넣어 주세요.</span></div>'
+
+if (next[0]) { const t = new Date(next[0].t), dd = Math.ceil((t - now)/864e5); $('#nextup').innerHTML = `<span class="dot" aria-hidden="true"></span><span><b>${dd <= 0 ? '오늘' : 'D-' + dd}</b> 다음 ${esc(next[0].name)} · ${fd.format(t)} ${ft.format(t)}</span>` }
+$('#src').textContent = `자료: S&P 500·10년 국채 금리·기업 이익(로버트 실러), 소비자물가(미국 노동통계국), VIX(CBOE), 일정(미국 노동통계국, 연준). ${D.built} 업데이트.`
+
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add('seen'); io.unobserve(x.target) } }), { threshold: .25 })
+document.querySelectorAll('section').forEach(s => io.observe(s))
+}
+</script>
+<script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>
